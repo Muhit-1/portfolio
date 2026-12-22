@@ -41,12 +41,12 @@ function story(p) {
 }
 
 // home page: a compact card
-export function card(p) {
-  return '<article class="wcard">' +
+export function card(p, big) {
+  return '<article class="wcard' + (big ? ' big' : '') + '">' +
     '<a class="frame-link" ' + link(pageOf(p)) + ' tabindex="-1" aria-hidden="true">' + frame(p) + '</a>' +
     clientLine(p) +
     '<h4><a ' + link(pageOf(p)) + '>' + title(p) + '</a></h4>' +
-    story(p) +
+    (big ? story(p) : '<p class="sum">' + p.built + '</p>') +
     '<div class="meta">' + tags(p) + '<span class="state">' + p.status + '</span></div>' +
   '</article>';
 }

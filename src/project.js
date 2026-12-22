@@ -5,7 +5,8 @@ import { shotUrl, link, pageOf, outside, kindOf, kindIcon, clientLine, tags } fr
 
 var base = import.meta.env.BASE_URL;
 var id = new URLSearchParams(window.location.search).get('p');
-var p = projects.filter(function (x) { return x.id === id; })[0] || ownProjects[0];
+var found = projects.filter(function (x) { return x.id === id; })[0];
+var p = found || ownProjects[0];
 var set = isOwn(p) ? ownProjects : clientProjects;
 var index = set.indexOf(p);
 var side = isOwn(p) ? ['own', 'My projects'] : ['client', 'Client work'];
@@ -18,8 +19,8 @@ var many = slides.length > 1;
 
 var buttons =
   (p.live ? outside(p.live, 'btn btn-orange sk', 'Open the live site') : '') +
-  (p.play ? outside(p.play, 'btn btn-orange sk', 'Google Play') : '') +
-  (p.repo ? outside(p.repo, 'btn ' + (p.live ? '' : 'btn-orange ') + 'sk', 'View the code') : '');
+  (p.play ? outside(p.play, 'btn ' + (p.live ? '' : 'btn-orange ') + 'sk', 'Google Play') : '') +
+  (p.repo ? outside(p.repo, 'btn ' + (p.live || p.play ? '' : 'btn-orange ') + 'sk', 'View the code') : '');
 
 function note(text) { return '<p' + (p.draft ? ' class="todo"' : '') + '>' + text + '</p>'; }
 
@@ -39,23 +40,18 @@ function neighbour(other, label, cls) {
 }
 
 document.getElementById('project').innerHTML =
+  (id && !found ? '<p class="notfound">No project matches that link, so here is ' + p.name + '. <a class="pen" ' + link('projects.html') + '>See all projects <span class="arr">→</span></a></p>' : '') +
   '<header class="pj-head" id="top">' +
     '<div>' +
       '<div class="crumb">' +
         '<a class="pen" ' + link('projects.html?type=' + side[0]) + '><span class="arr arr-back">←</span> ' + side[1] + '</a>' +
-        '<span class="mono">PROJECT ' + (index + 1) + ' OF ' + set.length + '</span>' +
+        '<span class="mono">Project ' + (index + 1) + ' of ' + set.length + '</span>' +
       '</div>' +
       clientLine(p) +
       '<h1 class="pj-title"><span class="write">' + p.name + '</span></h1>' +
     '</div>' +
     (buttons ? '<div class="btn-row" data-in style="--d:.5s">' + buttons + '</div>' : '') +
   '</header>' +
-
-  '<div class="three" data-stagger>' +
-    '<div class="box"><h2>The problem</h2>' + note(p.problem) + '</div>' +
-    '<div class="box"><h2>What I built</h2>' + note(p.built) + '</div>' +
-    '<div class="box"><h2>Built with</h2>' + tags(p) + '</div>' +
-  '</div>' +
 
   '<div class="stagebox" data-reveal>' +
     '<span class="tape" aria-hidden="true"></span>' +
@@ -71,11 +67,17 @@ document.getElementById('project').innerHTML =
     }).join('') + '</div>' : '') +
   '</div>' +
 
+  '<div class="three" data-stagger>' +
+    '<div class="box"><h2>The problem</h2>' + note(p.problem) + '</div>' +
+    '<div class="box"><h2>What I built</h2>' + note(p.built) + '</div>' +
+    '<div class="box"><h2>Built with</h2>' + tags(p) + '</div>' +
+  '</div>' +
+
   features +
 
   '<nav class="pjnav" aria-label="Other projects" data-reveal>' +
-    neighbour(set[(index - 1 + set.length) % set.length], '← PREVIOUS PROJECT', 'pjnav-prev') +
-    neighbour(set[(index + 1) % set.length], 'NEXT PROJECT →', 'pjnav-next') +
+    neighbour(set[(index - 1 + set.length) % set.length], '← Previous project', 'pjnav-prev') +
+    neighbour(set[(index + 1) % set.length], 'Next project →', 'pjnav-next') +
   '</nav>' +
 
   '<footer class="foot"></footer>';

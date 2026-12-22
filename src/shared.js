@@ -245,24 +245,6 @@ function wireReveal() {
   els.forEach(function (el) { io.observe(el); });
 }
 
-function wireTypewriter() {
-  var el = document.getElementById('hero-tagline');
-  if (!el || reduceMotion) return;
-  var text = el.getAttribute('data-text');
-  el.setAttribute('aria-label', text);
-  el.innerHTML = '<span class="tw-typed" aria-hidden="true"></span><span class="tw-caret" aria-hidden="true"></span><span class="tw-rest" aria-hidden="true">' + text + '</span>';
-  var typed = el.querySelector('.tw-typed'), rest = el.querySelector('.tw-rest'), caret = el.querySelector('.tw-caret');
-  var i = 0;
-  function step() {
-    i++;
-    typed.textContent = text.slice(0, i);
-    rest.textContent = text.slice(i);
-    if (i < text.length) window.setTimeout(step, 28 + Math.random() * 30);
-    else window.setTimeout(function () { caret.classList.add('done'); }, 2400);
-  }
-  window.setTimeout(step, 300);
-}
-
 // TV: lofi player, starts only on click
 function wireTv() {
   var tv = document.getElementById('tv'), set = document.getElementById('tv-set'), cap = document.getElementById('tv-cap');
@@ -348,7 +330,6 @@ export function init(options) {
   wireTheme();
   fillFooter();
   wireReveal();
-  wireTypewriter();
   wireTv();
   wireTrail();
   syncLinks();
