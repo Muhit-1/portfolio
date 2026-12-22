@@ -1,7 +1,8 @@
-// One project, chosen by ?p=<id>: the problem, what was built, and the screenshots.
+// One project, chosen by ?p=<id>. Laid out like a store page so it reads in one view:
+// the video and screenshots on the left, a panel with the cover, what it is, the problem and the stack on the right.
 import { init, checkSvg, scribble, reduceMotion } from './shared.js';
 import { clientProjects, ownProjects, projects, isOwn } from './data.js';
-import { shotUrl, link, pageOf, outside, kindOf, kindIcon, clientLine, tags } from './cards.js';
+import { shotUrl, link, pageOf, outside, kindOf, kindIcon, tags } from './cards.js';
 
 var base = import.meta.env.BASE_URL;
 var id = new URLSearchParams(window.location.search).get('p');
@@ -22,7 +23,25 @@ var buttons =
   (p.play ? outside(p.play, 'btn ' + (p.live ? '' : 'btn-orange ') + 'sk', 'Google Play') : '') +
   (p.repo ? outside(p.repo, 'btn ' + (p.live || p.play ? '' : 'btn-orange ') + 'sk', 'View the code') : '');
 
-function note(text) { return '<p' + (p.draft ? ' class="todo"' : '') + '>' + text + '</p>'; }
+function note(text) { return '<span' + (p.draft ? ' class="todo"' : '') + '>' + text + '</span>'; }
+
+// the cover at the top of the panel: the card picture, or for an app (whose card picture is a tall phone) the first slide
+var coverName = p.c === 'app' ? (p.shots && p.shots[0] && p.shots[0][0]) : (p.thumb || (p.shots && p.shots[0] && p.shots[0][0]));
+var KIND = { web: 'Website', app: 'Mobile app', journal: 'Journal', system: 'Business software', webapp: 'Web app', desktop: 'Desktop app', game: 'Game' };
+function row(label, value) { return value ? '<div><dt>' + label + '</dt><dd>' + value + '</dd></div>' : ''; }
+
+var info =
+  '<aside class="pj-info" aria-label="About this project" data-reveal>' +
+    (coverName ? '<div class="pj-cover"><img src="' + shotUrl(coverName) + '" alt=""></div>' : '') +
+    '<p class="pj-built">' + note(p.built) + '</p>' +
+    '<dl class="pj-facts">' +
+      row('The problem', note(p.problem)) +
+      row('Client', isOwn(p) ? '' : (p.who || '<span class="todo">name</span>')) +
+      row('Type', KIND[isOwn(p) ? p.kind : p.c]) +
+      row('Status', '<span class="state">' + p.status + '</span>') +
+    '</dl>' +
+    '<div class="pj-stack"><h2>Built with</h2>' + tags(p) + '</div>' +
+  '</aside>';
 
 var features = !p.features ? '' :
   '<div class="does">' +
@@ -47,12 +66,12 @@ document.getElementById('project').innerHTML =
         '<a class="pen" ' + link('projects.html?type=' + side[0]) + '><span class="arr arr-back">←</span> ' + side[1] + '</a>' +
         '<span class="mono">Project ' + (index + 1) + ' of ' + set.length + '</span>' +
       '</div>' +
-      clientLine(p) +
       '<h1 class="pj-title"><span class="write">' + p.name + '</span></h1>' +
     '</div>' +
     (buttons ? '<div class="btn-row" data-in style="--d:.5s">' + buttons + '</div>' : '') +
   '</header>' +
 
+  '<div class="pj-main">' +
   '<div class="stagebox" data-reveal>' +
     '<span class="tape" aria-hidden="true"></span>' +
     '<div class="stage" id="stage">' +
@@ -66,11 +85,7 @@ document.getElementById('project').innerHTML =
         (s.video ? '▶ video' : '<img src="' + s.img + '" alt="" loading="lazy">') + '</button>';
     }).join('') + '</div>' : '') +
   '</div>' +
-
-  '<div class="three" data-stagger>' +
-    '<div class="box"><h2>The problem</h2>' + note(p.problem) + '</div>' +
-    '<div class="box"><h2>What I built</h2>' + note(p.built) + '</div>' +
-    '<div class="box"><h2>Built with</h2>' + tags(p) + '</div>' +
+  info +
   '</div>' +
 
   features +

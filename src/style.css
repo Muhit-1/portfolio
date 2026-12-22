@@ -274,7 +274,7 @@ section{padding-top:clamp(64px,8vw,132px);}
 .lede{font-size:var(--fs-lead); line-height:1.65; max-width:56ch; margin:0 0 clamp(20px,2vw,32px);}
 .btn-row{display:flex; flex-wrap:wrap; gap:18px;}
 
-.hero-photo{position:relative; justify-self:center; width:min(88%,520px);}
+.hero-photo{position:relative; justify-self:center; width:min(74%,420px);}
 .hero-photo .sticky{position:absolute; right:-9%; top:-7%; width:9.4em; font-size:1.4em; --r:6deg;}
 .thatsme{
   position:absolute; left:-8%; bottom:-11%; display:flex; align-items:flex-end; gap:6px;
@@ -424,7 +424,7 @@ section{padding-top:clamp(64px,8vw,132px);}
 .wcard:focus-within .title-hl{background-size:100% 70%;}
 
 /* the drawn card behind each box, and the hatched shadow under the ones you can open */
-.wcard::before, .prow::before, .toolkit::before, .pjnav a::before, .pj-cta::before, .three .box::before, .stagebox::before{
+.wcard::before, .prow::before, .toolkit::before, .pjnav a::before, .pj-cta::before, .pj-info::before, .stagebox::before{
   content:""; position:absolute; inset:0; z-index:-1; background:var(--card);
   border:2.4px solid var(--ink); border-radius:18px 8px 15px 7px / 7px 15px 8px 18px; filter:url(#rough-1);
 }
@@ -572,19 +572,29 @@ section{padding-top:clamp(64px,8vw,132px);}
 /* =====================================================================
    SINGLE PROJECT PAGE
    ===================================================================== */
-.pj-head{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:16px 30px; padding-top:clamp(16px,2vw,34px);}
-.crumb{display:flex; flex-wrap:wrap; align-items:center; gap:8px 22px; margin-bottom:1.3em;}
+.pj-head{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:12px 30px; padding-top:clamp(12px,1.4vw,24px);}
+.crumb{display:flex; flex-wrap:wrap; align-items:center; gap:8px 20px; margin-bottom:.6em;}
 .crumb .mono{font-size:var(--fs-label); color:var(--ink-soft);}
-.pj-title{margin:.06em 0 .1em; color:var(--blue); font-size:var(--fs-page); line-height:1;}
+.pj-title{margin:0; color:var(--blue); font-size:var(--fs-section); line-height:1.05;}
 
-.three{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(18px,1.8vw,30px); margin:clamp(28px,3vw,48px) 0;}
-.three .box{position:relative; isolation:isolate; padding:20px 22px;}
-.three h2{margin:0 0 10px; font-family:var(--scribble); font-weight:700; font-size:var(--fs-aside); line-height:1; color:var(--blue);}
-.three p{margin:0; line-height:1.6;}
-.three p.todo{display:inline;}
+/* media on the left, the info panel on the right, like a store page: everything above the fold */
+/* the media column is also capped by the screen height, so the whole viewer fits on a short laptop screen */
+.pj-main{display:grid; grid-template-columns:minmax(0,min(64%,calc((100svh - 380px) * 1.78))) minmax(300px,1fr); gap:clamp(20px,2vw,36px); align-items:start; margin-top:clamp(24px,2.4vw,40px);}
+.pj-info{position:relative; isolation:isolate; display:grid; gap:16px; padding:14px 14px 20px;}
+.pj-cover{aspect-ratio:16 / 9; overflow:hidden; border-radius:6px; background:#11131A;}
+.pj-cover img{display:block; width:100%; height:100%; object-fit:cover; object-position:50% 0;}
+.pj-built{margin:0 6px; font-size:var(--fs-lead); line-height:1.5;}
+.pj-facts{display:grid; gap:10px; margin:0 6px; padding-top:14px; border-top:2.4px dotted var(--dots);}
+.pj-facts > div{display:grid; grid-template-columns:7.2em minmax(0,1fr); gap:12px; align-items:baseline;}
+.pj-facts dt{font-size:var(--fs-small); font-weight:600; color:var(--ink-soft);}
+.pj-facts dd{margin:0; line-height:1.5;}
+.pj-stack{display:grid; gap:8px; margin:0 6px; padding-top:14px; border-top:2.4px dotted var(--dots);}
+@media (max-height:860px){ .pj-cover{display:none;} }   /* no room for the cover: the screenshots are right beside it anyway */
+.pj-stack h2{margin:0; font-size:var(--fs-small); font-weight:600; font-family:inherit; color:var(--ink-soft);}
+
 
 /* one big screen: the same space on every side of it */
-.stagebox{position:relative; isolation:isolate; display:grid; grid-template-columns:minmax(0,1fr); gap:12px; padding:14px;}
+.stagebox{position:relative; isolation:isolate; display:grid; grid-template-columns:minmax(0,1fr); gap:10px; padding:14px;}
 .stagebox > .tape{width:150px; height:34px; margin-left:-75px; top:-18px;}
 .stage{position:relative; overflow:hidden; aspect-ratio:16 / 9; border-radius:6px; background:#11131A; touch-action:pan-y;}
 .stage img, .stage video{position:absolute; inset:0; width:100%; height:100%; object-fit:contain;}
@@ -614,12 +624,12 @@ section{padding-top:clamp(64px,8vw,132px);}
 .capline{display:flex; justify-content:space-between; align-items:center; gap:12px; padding:0 4px;}
 .capline p{margin:0; font-family:var(--scribble); font-weight:700; font-size:var(--fs-note); line-height:1.1;}
 .capline .mono{font-size:var(--fs-label); color:var(--ink-soft); white-space:nowrap;}
-.strip{display:flex; gap:10px; overflow-x:auto; justify-content:safe center; padding:5px; scrollbar-width:thin; scrollbar-color:var(--ink-soft) transparent;}
-.th{flex:0 0 112px; aspect-ratio:16 / 9; overflow:hidden; display:grid; place-items:center; border:2px solid var(--ink); border-radius:6px; background:#11131A; color:#fff; font-weight:700; font-size:var(--fs-small);}
+.strip{display:flex; gap:10px; overflow-x:auto; justify-content:flex-start; padding:5px; scrollbar-width:thin; scrollbar-color:var(--ink-soft) transparent;}
+.th{flex:0 0 104px; aspect-ratio:16 / 9; overflow:hidden; display:grid; place-items:center; border:2px solid var(--ink); border-radius:6px; background:#11131A; color:#fff; font-weight:700; font-size:var(--fs-small);}
 .th img{display:block; width:100%; height:100%; object-fit:cover;}
 .th[aria-current="true"]{outline:4px solid var(--orange); outline-offset:0;}
 
-.does{margin-top:clamp(54px,6vw,96px);}
+.does{margin-top:clamp(48px,5vw,80px);}
 .does .head{margin-bottom:30px;}
 .feat{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px clamp(24px,3vw,60px);}
 .feat .check strong{display:block; font-weight:700;}
@@ -693,15 +703,20 @@ section{padding-top:clamp(64px,8vw,132px);}
   .pi.shut .dd{display:block;}
   .dd > div{min-width:0;}
   .plist{grid-template-columns:minmax(0,1fr);}
+  .pj-main{grid-template-columns:minmax(0,1fr);}   /* the panel drops under the media */
+  .pj-cover{display:none;}   /* it would repeat the screenshot just above it */
+  .pj-info{padding:20px 14px;}
 }
 @media (max-width:900px){
   .hero{grid-template-columns:1fr;}
-  .hero-photo{order:-1; justify-self:start; width:min(62vw,300px); margin:18px 0 34px;}
+  .hero-photo{order:-1; justify-self:start; width:min(54vw,260px); margin:18px 0 34px;}
   .hero-photo .sticky{font-size:1.1em; right:-34%; top:4%;}
+  .hero-photo .thatsme{font-size:1.45em; left:-10%; bottom:-17%;}
+  .hero-photo{margin-bottom:48px;}
   .about, .exp, .contact{grid-template-columns:minmax(0,1fr);}
   .tv{justify-self:start;}
   .hang{margin-top:0;}
-  .three, .feat{grid-template-columns:minmax(0,1fr);}
+  .feat{grid-template-columns:minmax(0,1fr);}
 }
 /* ---------- phone ---------- */
 @media (max-width:760px){
@@ -725,9 +740,9 @@ section{padding-top:clamp(64px,8vw,132px);}
   .pjnav{grid-template-columns:1fr;}
   .pjnav-next{flex-direction:row; text-align:left;}
   .arrow-btn{width:44px; height:44px; margin-top:-22px;}   /* 44px touch target */
-  .three{gap:12px; margin:22px 0 28px;}
-  .three .box{padding:14px 16px;}
-  .three h2{margin-bottom:6px;}
+  .pj-main{margin-top:34px;}   /* room for the tape under the buttons */
+  .pj-info{padding:16px 10px;}
+  .pj-facts > div{grid-template-columns:minmax(0,1fr); gap:2px;}
   .stagebox{padding:8px; gap:8px;}
   .stagebox > .tape{width:110px; margin-left:-55px;}
   .capline p{font-size:1.25em;}
@@ -738,8 +753,6 @@ section{padding-top:clamp(64px,8vw,132px);}
   .foot{flex-direction:column; align-items:flex-start;}
 }
 
-/* the screenshots come straight after the project title now: give them room under the buttons */
-.pj-head + .stagebox{margin-top:clamp(36px,3.6vw,56px);}
 
 /* =====================================================================
    HERO PORTRAIT: a print on orange paper with a paperclip, built in code
