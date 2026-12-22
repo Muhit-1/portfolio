@@ -1,51 +1,42 @@
-import { init, projects, doodle, checkSvg } from './shared.js';
+// Home: the hero is in index.html; the two work chapters are built here.
+import { init } from './shared.js';
+import { CATS, projects, clientProjects, ownProjects, ofCat } from './data.js';
+import { card, link } from './cards.js';
 
-// "What I do" checklist
-var skills = ['Backend &amp; API development', 'Full-stack web apps', 'PWA &amp; Play Store publishing', 'Self-hosted CI/CD (Coolify)', 'MySQL &amp; PostgreSQL', 'WordPress / WooCommerce'];
-var checks = document.getElementById('checks');
-skills.forEach(function (s) {
-  var li = document.createElement('li');
-  li.className = 'check';
-  li.innerHTML = checkSvg() + '<span><span class="lbl">' + s + '</span></span>';
-  checks.appendChild(li);
-});
+function sub(title, count, href) {
+  return '<div class="sub"><h4>' + title + ' <small>' + count + '</small></h4>' +
+    '<a class="pen" ' + link(href) + '>See all <span class="arr">→</span></a></div>';
+}
+function group(title, list, href) {
+  if (!list.length) return '';
+  return sub(title, list.length, href) + '<div class="grid3" data-stagger>' + list.slice(0, 3).map(card).join('') + '</div>';
+}
+function more(label, count, href, cls) {
+  return '<a class="btn ' + cls + ' sk" ' + link(href) + '>' + label + ' (' + count + ') <span class="arr">→</span></a>';
+}
 
-// work cards: each one opens its own project page
-var rotates = [-1.3, 0.9, -0.6, 1.1, -0.9, 0.7];
-var tapes = [-4, 3, -2, 5, -3, 2];
-var grid = document.getElementById('work-grid');
-projects.forEach(function (p, i) {
-  var page = 'project.html?p=' + p.id;
-  var slot = document.createElement('div');
-  slot.className = 'slot';
-  slot.innerHTML =
-    '<article class="pcard" style="--rot:' + rotates[i] + 'deg">' +
-      '<span class="tape" style="--tr:' + tapes[i] + 'deg" aria-hidden="true"></span>' +
-      (p.live ? '<span class="stamp-live">LIVE</span>' : '') +
-      doodle(p.icon) +
-      '<div>' +
-        '<span class="kind">' + p.kind + '</span>' +
-        '<h3><a href="' + page + '" data-nb="' + page + '"><span class="title-hl">' + p.name + '</span></a></h3>' +
-        '<p>' + p.desc + '</p>' +
-        '<div class="mono stack">' + p.tags.join(' · ') + '</div>' +
-        '<div class="links">' +
-          '<a class="pen" href="' + page + '" data-nb="' + page + '">Read more <span class="arr">→</span></a>' +
-          '<a class="pen" href="' + p.repo + '" target="_blank" rel="noopener">GitHub <span class="arr arr-out">↗</span></a>' +
-          (p.live ? '<a class="pen" href="' + p.live + '" target="_blank" rel="noopener">Live demo <span class="arr arr-out">↗</span></a>' : '') +
-        '</div>' +
-      '</div>' +
-    '</article>';
-  grid.appendChild(slot);
-});
+// journal and business software share one group, named after whatever it holds.
+// Only projects whose main kind is one of these: an app also listed as business software is already in Apps.
+var other = clientProjects.filter(function (p) { return p.c === 'journal' || p.c === 'system'; });
+var otherKinds = ['journal', 'system'].filter(function (c) { return other.some(function (p) { return p.c === c; }); });
+var otherTitle = otherKinds.map(function (c) { return CATS[c]; }).join(' and ');
+var otherHref = otherKinds.length === 1 ? 'projects.html?type=' + otherKinds[0] : 'projects.html?type=client';
 
-init({
-  home: '#top',
-  nav: [
-    { label: 'Home', icon: 'home', section: 'top', home: true },
-    { label: 'About', icon: 'about', section: 'about' },
-    { label: 'Work', icon: 'work', section: 'work' },
-    { label: 'Experience', icon: 'experience', section: 'experience' },
-    { label: 'Contact', icon: 'contact', section: 'contact' },
-    { label: 'All projects', icon: 'projects', to: 'projects.html', sep: true }
-  ]
-});
+document.getElementById('chapters').innerHTML =
+  '<div class="chapter client">' +
+    '<span class="tape" aria-hidden="true"></span>' +
+    '<div class="ch-h"><h3>Work I did for clients</h3><p>I built these for them. The client\'s name is on each one.</p></div>' +
+    group(CATS.web, ofCat('web'), 'projects.html?type=web') +
+    group(CATS.app, ofCat('app'), 'projects.html?type=app') +
+    group(otherTitle, other, otherHref) +
+    '<div class="ch-foot">' + more('See all client work', clientProjects.length, 'projects.html?type=client', 'btn-orange') + '</div>' +
+  '</div>' +
+  '<div class="chapter mine">' +
+    '<span class="tape" aria-hidden="true"></span>' +
+    '<div class="ch-h"><h3>My own projects</h3><p>Problems I ran into, and what I built to solve them.</p></div>' +
+    '<div class="grid3" data-stagger>' + ownProjects.slice(0, 6).map(card).join('') + '</div>' +
+    '<div class="ch-foot">' + more('See all my projects', ownProjects.length, 'projects.html?type=own', 'btn-orange') + '</div>' +
+  '</div>' +
+  '<div class="all">' + more('See all projects', projects.length, 'projects.html', 'btn-ink') + '</div>';
+
+init({ page: 'home' });
