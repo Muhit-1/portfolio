@@ -19,6 +19,8 @@ export var CATS = {
   web: 'Websites', app: 'Apps', journal: 'Journal', system: 'Business software',
   webapp: 'Web apps', desktop: 'Desktop apps', game: 'Games'
 };
+// one of each, for a project's "Type"
+export var KIND_NAMES = { web: 'Website', app: 'Mobile app', journal: 'Journal', system: 'Business software', webapp: 'Web app', desktop: 'Desktop app', game: 'Game' };
 export var CLIENT_CATS = ['web', 'app', 'journal', 'system'];
 export var OWN_CATS = ['webapp', 'desktop', 'game'];
 
@@ -459,7 +461,8 @@ var all = [
   }
 ];
 
-export var projects = all.filter(function (p) { return import.meta.env.DEV || !p.draft; });
+// import.meta.env is missing when the build config reads this file (for the sitemap and project pages): drafts are left out there too
+export var projects = all.filter(function (p) { return (import.meta.env && import.meta.env.DEV) || !p.draft; });
 export var clientProjects = projects.filter(function (p) { return p.c !== 'own'; });
 export var ownProjects = projects.filter(function (p) { return p.c === 'own'; });
 // a client kind ('web', 'app'...) or one of my own kinds ('webapp', 'game'...)

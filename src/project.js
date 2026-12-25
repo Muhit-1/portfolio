@@ -1,11 +1,21 @@
-// One project, chosen by ?p=<id>. Laid out like a store page so it reads in one view:
+// One project, chosen by its page name: project-<id>.html. Laid out like a store page so it reads in one view:
 // the video and screenshots on the left, a panel with the cover, what it is, the problem and the stack on the right.
+// The build writes one project-<id>.html per project (vite-seo.js) with its own head and a plain copy of the text
+// for search engines; this script replaces that copy with the full page. On `npm run dev` the dev server maps
+// project-<id>.html to project.html. Old project.html?p=<id> links are sent on to the new address.
 import { init, checkSvg, scribble, reduceMotion } from './shared.js';
-import { clientProjects, ownProjects, projects, isOwn } from './data.js';
+import { clientProjects, ownProjects, projects, isOwn, KIND_NAMES } from './data.js';
 import { shotUrl, link, pageOf, outside, kindOf, kindIcon, tags } from './cards.js';
 
 var base = import.meta.env.BASE_URL;
-var id = new URLSearchParams(window.location.search).get('p');
+var query = new URLSearchParams(window.location.search);
+if (query.get('p')) {
+  var moved = 'project-' + encodeURIComponent(query.get('p')) + '.html';
+  query.delete('p');
+  window.location.replace(moved + (query.toString() ? '?' + query.toString() : '') + window.location.hash);
+}
+var named = window.location.pathname.match(/project-([\w-]+)\.html$/);
+var id = named ? named[1] : null;
 var found = projects.filter(function (x) { return x.id === id; })[0];
 var p = found || ownProjects[0];
 var set = isOwn(p) ? ownProjects : clientProjects;
@@ -27,7 +37,6 @@ function note(text) { return '<span' + (p.draft ? ' class="todo"' : '') + '>' + 
 
 // the cover at the top of the panel: the card picture, or for an app (whose card picture is a tall phone) the first slide
 var coverName = p.c === 'app' ? (p.shots && p.shots[0] && p.shots[0][0]) : (p.thumb || (p.shots && p.shots[0] && p.shots[0][0]));
-var KIND = { web: 'Website', app: 'Mobile app', journal: 'Journal', system: 'Business software', webapp: 'Web app', desktop: 'Desktop app', game: 'Game' };
 function row(label, value) { return value ? '<div><dt>' + label + '</dt><dd>' + value + '</dd></div>' : ''; }
 
 var info =
@@ -37,7 +46,7 @@ var info =
     '<dl class="pj-facts">' +
       row('The problem', note(p.problem)) +
       row('Client', isOwn(p) ? '' : (p.who || '<span class="todo">name</span>')) +
-      row('Type', KIND[isOwn(p) ? p.kind : p.c]) +
+      row('Type', KIND_NAMES[isOwn(p) ? p.kind : p.c]) +
       row('Status', '<span class="state">' + p.status + '</span>') +
     '</dl>' +
     '<div class="pj-stack"><h2>Built with</h2>' + tags(p) + '</div>' +

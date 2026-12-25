@@ -19,7 +19,7 @@ if (hp && scene) {
           '<p class="hpA-cap" aria-hidden="true">Muhit, Dhaka</p>' +
         '</div>' +
         '<div class="hpA-face hpA-back" aria-hidden="true">' +
-          '<p>Backend-focused full-stack developer.</p>' +
+          '<p>Full-stack developer.</p>' +
           '<p>Based in Dhaka, open to remote work.</p>' +
           '<p class="hpA-sig">M.</p>' +
         '</div>' +

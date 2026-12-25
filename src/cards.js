@@ -5,7 +5,7 @@ var base = import.meta.env.BASE_URL;
 
 export function shotUrl(name) { return base + 'img/shots/' + name + '.jpg'; }
 export function link(href) { return 'href="' + href + '" data-nb="' + href + '"'; }
-export function pageOf(p) { return 'project.html?p=' + p.id; }
+export function pageOf(p) { return 'project-' + p.id + '.html'; }
 export function outside(href, cls, inner) {
   return '<a class="' + cls + '" href="' + href + '" target="_blank" rel="noopener">' + inner + ' <span class="arr arr-out">↗</span></a>';
 }

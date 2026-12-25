@@ -515,19 +515,32 @@ section{padding-top:clamp(64px,8vw,132px);}
 .hang .hint{position:absolute; left:0; right:0; bottom:0; text-align:center; font-family:var(--scribble); font-weight:700; font-size:var(--fs-note); color:var(--ink-soft);}
 
 .foot{
-  position:relative; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:18px 44px;
-  margin-top:clamp(70px,8vw,130px); padding:34px 0 46px; color:var(--ink-soft);
+  position:relative; display:grid; gap:26px;
+  margin-top:clamp(70px,8vw,130px); padding:38px 0 40px; color:var(--ink-soft);
 }
 .foot::before{
   content:""; position:absolute; left:calc(-1 * var(--gut)); right:calc(-1 * var(--edge)); top:-6px; height:12px;
   background:linear-gradient(var(--ink),var(--ink)) center / 100% 2.4px no-repeat; filter:url(#rough-s); opacity:.85;
 }
-.foot-id{display:grid; gap:6px; font-size:var(--fs-small);}
-.foot-id .logo{color:var(--ink); font-size:1.5em;}
-.foot-copy{font-size:var(--fs-label); opacity:.8; max-width:46ch;}
-.foot-links{display:flex; flex-wrap:wrap; gap:8px 28px;}
-.foot-links .pen{color:var(--ink);}
-.btn:hover .arr-up{transform:translateY(-4px);}
+.foot-main{display:flex; flex-wrap:wrap; align-items:center; gap:20px 16px;}
+.foot-id{display:grid; gap:4px; margin-right:auto;}
+.foot-id .logo{color:var(--ink); font-size:1.6em;}
+.foot-role{font-size:var(--fs-small);}
+.foot-links{display:flex; gap:14px;}
+/* square icon buttons: the hand-drawn card and hatched shadow of .btn, with a glyph in place of words */
+.btn.ico{width:50px; height:50px; padding:0; justify-content:center; color:var(--ink);}
+.ico svg{width:22px; height:22px; transition:transform .35s var(--spring), color .3s ease;}
+.ico:hover svg{transform:scale(1.12) rotate(-6deg); color:var(--orange-text);}
+/* back to top sits apart from the links, after a pencil tick */
+.foot-top{margin-left:clamp(10px,2vw,26px);}
+.foot-top::before{border-radius:50% 46% 52% 48% / 48% 52% 46% 50%;}
+.foot-top::after{border-radius:50%;}
+.btn.foot-top{color:#1E1407;}
+.foot-top:hover svg{transform:translateY(-4px); color:#1E1407;}
+.foot-copy{
+  margin:0; padding-top:18px; font-size:var(--fs-label); opacity:.85;
+  border-top:2px dotted color-mix(in srgb, var(--ink-soft) 45%, transparent);
+}
 
 /* =====================================================================
    ALL PROJECTS PAGE
@@ -572,6 +585,14 @@ section{padding-top:clamp(64px,8vw,132px);}
 /* =====================================================================
    SINGLE PROJECT PAGE
    ===================================================================== */
+/* the plain copy of a project's text the build writes into project-<id>.html (vite-seo.js): read by search engines
+   and shown without JavaScript; project.js replaces it, and .pj-boot (set in <head>) hides it until then */
+.pj-static{max-width:70ch; padding-top:clamp(12px,1.4vw,24px);}
+.pj-static h1{font-family:var(--title-font); font-size:var(--fs-page); line-height:1.1;}
+.pj-static h2{font-family:var(--title-font); font-size:var(--fs-h3); margin-top:1.2em;}
+.pj-static dt{font-weight:700; margin-top:.6em;}
+.pj-static img{width:100%; height:auto; margin-top:1em;}
+.pj-boot .pj-static{display:none;}
 .pj-head{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:12px 30px; padding-top:clamp(12px,1.4vw,24px);}
 .crumb{display:flex; flex-wrap:wrap; align-items:center; gap:8px 20px; margin-bottom:.6em;}
 .crumb .mono{font-size:var(--fs-label); color:var(--ink-soft);}
@@ -750,7 +771,8 @@ section{padding-top:clamp(64px,8vw,132px);}
   .vctl{right:8px; bottom:12px; gap:5px;}
   .vbtn{padding:8px 12px; font-size:.82em;}
   .th{flex-basis:88px;}
-  .foot{flex-direction:column; align-items:flex-start;}
+  .foot-id{flex-basis:100%;}
+  .foot-top{margin-left:auto;}
 }
 
 
